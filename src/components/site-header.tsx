@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { NavUser } from '@/components/nav-user'
 import { Separator } from '@/components/ui/separator'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { navMain } from '@/lib/sidebar-config'
@@ -20,9 +21,10 @@ export function SiteHeader() {
           orientation="vertical"
           className="mx-2 data-[orientation=vertical]:h-4"
         />
-        <h1 className="text-base font-small">
+        <h1 className="text-base font-small flex-1">
           {currentPage ? currentPage.title : "Dashboard"}
         </h1>
+        <NavUser user={{ name: 'Admin', email: 'admin@example.com', avatar: '/images/avatar.png' }} />
       </div>
     </header>
   )
